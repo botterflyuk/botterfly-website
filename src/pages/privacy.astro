@@ -1,0 +1,140 @@
+---
+import Base from "../layouts/Base.astro";
+import { addressLines, site } from "../config";
+
+const title = "Privacy policy | BOTTERFLY";
+const description =
+  "How BOTTERFLY Ltd handles personal data collected through botterfly.co.uk and hello@botterfly.co.uk.";
+const address = `${addressLines[0]}, ${addressLines[1]}, ${addressLines[2]}, ${addressLines[3]}`;
+---
+
+<Base title={title} description={description}>
+  <article class="page">
+    <div class="wrap prose">
+      <span class="tag">// Privacy</span>
+      <h1>Privacy policy</h1>
+      <p class="meta">Last updated 5 December 2026</p>
+      <p>
+        {site.legalName} (“BOTTERFLY”, “we”, “us”) is the controller for personal data collected through
+        {site.url.replace("https://", "")} and by email to {site.email}.
+      </p>
+      <p>
+        Company number: {site.companyNumber}<br />
+        Address: {address}<br />
+        Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p>
+        This notice explains how we handle personal data when you use this website or contact us about our robotics
+        and security-technology services. It is written for a business audience. The site is not directed at children,
+        and we do not knowingly collect personal data about children.
+      </p>
+
+      <h2>Information we collect</h2>
+      <p>You give us information when you email us or, if it is enabled, submit the contact form. That can include:</p>
+      <ul>
+        <li>your name</li>
+        <li>your work email address</li>
+        <li>your organisation</li>
+        <li>the type of site you are asking about</li>
+        <li>the message you send, and anything else you choose to include</li>
+      </ul>
+      <p>
+        If the contact form is enabled, the submission is delivered by Formspree, Inc. If it is not enabled, the page
+        offers a mailto link, which opens the email application on your device and sends the message to us.
+      </p>
+      <p>
+        When you browse the site, our host — GitHub Pages, provided by GitHub, Inc. — may process technical data such
+        as your IP address, browser type and the pages you request. Those server logs are used to deliver the site and
+        keep it secure. We do not run advertising or analytics tools here, and the site has no accounts.
+      </p>
+
+      <h2>How we use personal data, and the lawful basis</h2>
+      <p>We use enquiry data to:</p>
+      <ul>
+        <li>reply to you and discuss a possible site assessment or project</li>
+        <li>keep a record of the conversation</li>
+        <li>protect the website and the inbox from misuse</li>
+      </ul>
+      <p>Under UK GDPR we rely on:</p>
+      <ul>
+        <li>
+          <strong>Legitimate interests</strong> (Article 6(1)(f)): answering business enquiries, keeping that
+          correspondence, and securing the website. The interest is running a B2B robotics and security-technology
+          business and responding to people who contact us. You can object, as set out below.
+        </li>
+        <li>
+          <strong>Steps toward a contract</strong> (Article 6(1)(b)): where you ask for a proposal or assessment and
+          the exchange is aimed at a contract with you or your organisation.
+        </li>
+      </ul>
+      <p>
+        We do not use your data for unsolicited marketing. We do not sell personal data. We do not use automated
+        decision-making or profiling that produces legal effects or similarly significant effects for you.
+      </p>
+      <p>
+        You do not have to give us personal data. If you choose not to, we may be unable to reply to your enquiry.
+      </p>
+
+      <h2>Who we share it with</h2>
+      <p>We share personal data with processors who handle it for us:</p>
+      <ul>
+        <li>Formspree, Inc., when you use the contact form, to deliver the submission to our inbox</li>
+        <li>GitHub, Inc., which hosts this website and may process technical logs</li>
+        <li>Google Workspace, which hosts email sent to {site.email}</li>
+      </ul>
+      <p>
+        We may also disclose information if the law requires it, or to a professional adviser bound by
+        confidentiality. We do not pass enquiry details to anyone else unless you ask us to involve them in a project.
+      </p>
+
+      <h2>International transfers</h2>
+      <p>
+        Formspree and GitHub are based in the United States, and Google may store mail outside the United Kingdom
+        depending on the workspace configuration. Where UK GDPR requires a safeguard for a transfer, we use the
+        mechanism that provider makes available, such as the UK International Data Transfer Agreement or Addendum.
+        Email us if you want to know which safeguard applies to a particular provider.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        We keep enquiry correspondence for as long as it takes to handle your request, and then for up to 24 months,
+        so we can find the history if you write again. We keep it for longer where a contract, a legal claim or a
+        statutory duty requires that. Hosting logs stay with the host under its own retention schedule. We do not keep
+        a separate copy of those logs.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>Where UK GDPR applies, you can ask us to:</p>
+      <ul>
+        <li>give you a copy of the personal data we hold about you</li>
+        <li>correct it</li>
+        <li>delete it</li>
+        <li>restrict how we use it</li>
+        <li>
+          provide it to you, or to another controller, in a portable format, where the request is about data you gave
+          us and we process it by automated means on the basis of a contract
+        </li>
+        <li>object to processing based on legitimate interests</li>
+      </ul>
+      <p>
+        To use any of these rights, email <a href={`mailto:${site.email}`}>{site.email}</a>. We may need to confirm
+        it is you. We respond within one month, or we tell you if we need longer.
+      </p>
+      <p>
+        You can complain to the Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire,
+        SK9 5AF, at <a href="https://ico.org.uk/">ico.org.uk</a> or on 0303 123 1113. We would like the chance to put
+        things right first.
+      </p>
+
+      <h2>Cookies and similar technologies</h2>
+      <p>
+        This website does not set cookies. It does not embed analytics, advertising or a social feed. The Instagram
+        link in the footer is an ordinary link. If you submit the contact form, Formspree processes that request on
+        its side as well as ours. Their own privacy notice describes that part of the handling.
+      </p>
+
+      <h2>Changes to this notice</h2>
+      <p>We will post any change on this page and update the date at the top.</p>
+    </div>
+  </article>
+</Base>
