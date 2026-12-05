@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import { addressLines, site } from "../config";
+
+const privacyCurrent = Astro.url.pathname.replace(/\/$/, "") === "/privacy";
+---
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="brand">
+      <a class="logo" href="/">
+        <Image src={logo} alt="" width={36} height={36} densities={[1, 2]} loading="eager" />
+        <span>BOTTERFLY</span>
+      </a>
+      <p>{site.tagline}</p>
+    </div>
+    <div>
+      <h2>Visit</h2>
+      <address>
+        {addressLines.map((line) => (
+          <>
+            {line}
+            <br />
+          </>
+        ))}
+      </address>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.instagramUrl} rel="noopener noreferrer">Instagram {site.instagramHandle}</a>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <p>
+        {site.legalName}<br />
+        Company no. {site.companyNumber}
+      </p>
+      <a href="/privacy" aria-current={privacyCurrent ? "page" : undefined}>Privacy policy</a>
+    </div>
+    <div class="fb">
+      <span>© {site.copyrightYear} {site.legalName}. All rights reserved.</span>
+      <span>UK extension of Green Butterfly</span>
+    </div>
+  </div>
+</footer>

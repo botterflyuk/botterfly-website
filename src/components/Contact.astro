@@ -1,0 +1,84 @@
+---
+import Icon from "./Icon.astro";
+import { assessmentMailto, formEndpoint, mailto, site } from "../config";
+---
+
+<div class="ctab" id="contact">
+  <div class="wrap">
+    <div class="cb">
+      <span class="c c1" aria-hidden="true"></span>
+      <span class="c c2" aria-hidden="true"></span>
+      <div>
+        <h2>Ready to bring your site online?</h2>
+        <p class="intro">
+          Book a no-obligation site assessment and we’ll give you a practical, honest view of where robotics can help.
+        </p>
+        <p class="mail-line"><a href={mailto}>{site.email}</a></p>
+      </div>
+      <div class="acts">
+        {
+          formEndpoint ? (
+            <form class="form" action={formEndpoint} method="POST" accept-charset="UTF-8">
+              <input type="hidden" name="_subject" value="BOTTERFLY site assessment" />
+              <p class="hp" aria-hidden="true">
+                <label>
+                  Leave this blank
+                  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+                </label>
+              </p>
+              <div class="field">
+                <label for="c-name">
+                  Name <span class="sr-only">(required)</span>
+                </label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="c-email">
+                  Work email <span class="sr-only">(required)</span>
+                </label>
+                <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+              </div>
+              <div class="field">
+                <label for="c-org">Organisation</label>
+                <input id="c-org" name="organisation" type="text" autocomplete="organization" />
+              </div>
+              <div class="field">
+                <label for="c-site">Site type</label>
+                <select id="c-site" name="site_type">
+                  <option value="">Select a site type</option>
+                  <option>Offices</option>
+                  <option>Warehouses and logistics</option>
+                  <option>Hospitality</option>
+                  <option>Retail</option>
+                  <option>Facilities and security</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-message">
+                  How can we help? <span class="sr-only">(required)</span>
+                </label>
+                <textarea id="c-message" name="message" required></textarea>
+              </div>
+              <button class="btn k" type="submit">
+                Book a site assessment <Icon name="arrow" size={16} />
+              </button>
+              <p class="form-note">
+                We use this to reply to your enquiry. <a href="/privacy">Privacy policy</a>.
+              </p>
+            </form>
+          ) : (
+            <>
+              <a class="btn k" href={assessmentMailto}>
+                Book a site assessment <Icon name="arrow" size={16} />
+              </a>
+              <a class="btn o" href={mailto}>
+                {site.email} <Icon name="mail" size={16} />
+              </a>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</div>
