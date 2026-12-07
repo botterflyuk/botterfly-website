@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import Wordmark from "./Wordmark.astro";
+import { nav } from "../config";
+
+const onHome = Astro.url.pathname === "/";
+const hrefFor = (hash: string) => (onHome ? hash : `/${hash}`);
+---
+
+<header class="site-header">
+    <div class="wrap topbar">
+    <a class="logo" href="/" aria-label="BOTTERFLY">
+      <Image src={logo} alt="" width={36} height={36} densities={[1, 2, 3]} loading="eager" />
+      <Wordmark />
+    </a>
+    <nav id="site-menu" class="links" aria-label="Primary">
+      <p class="status in-menu"><span class="live-dot" aria-hidden="true"></span> All systems online</p>
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={hrefFor(item.href)}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <p class="status in-bar"><span class="live-dot" aria-hidden="true"></span> All systems online</p>
+    <a class="btn nav-cta" href={hrefFor("#contact")}>Contact</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector(".site-header");
+  const button = header?.querySelector<HTMLButtonElement>(".menu");
+  const menu = document.getElementById("site-menu");
+
+  if (header && button && menu) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-open", open);
+    };
+
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      setOpen(open);
+      if (open) menu.querySelector<HTMLAnchorElement>("a")?.focus();
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.classList.contains("is-open")) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

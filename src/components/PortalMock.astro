@@ -1,0 +1,199 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+
+const rows = [
+  { name: "PatrolFly P-01", where: "Warehouse A · North aisle", pill: "Patrolling", kind: "", meta: "88%", width: "88%" },
+  { name: "ServeFly S-02", where: "Office · Level 3", pill: "Delivering", kind: "", meta: "64%", width: "64%" },
+  { name: "CleanFly C-01", where: "Warehouse A · Floor", pill: "Cleaning", kind: "", meta: "76%", width: "76%" },
+  { name: "PatrolFly P-02", where: "Office · Level 1", pill: "Patrolling", kind: "", meta: "71%", width: "71%" },
+  { name: "Camera C-14", where: "Loading bay", pill: "Alert", kind: "w", meta: "Motion", width: "" },
+];
+---
+
+<div class="stage">
+  <div class="stage-ui">
+    <div class="mock" aria-hidden="true">
+      <aside class="m-side">
+        <div class="m-brand">
+          <Image src={logo} alt="" width={22} height={22} densities={[2]} />
+          <div>BOTTERFLY<br /><span>Portal</span></div>
+        </div>
+        <ul>
+          <li class="on">Overview</li>
+          <li>Fleet</li>
+          <li>Missions</li>
+          <li>Events</li>
+          <li>OnSite</li>
+          <li>Integrations</li>
+        </ul>
+      </aside>
+      <div class="m-main">
+        <div class="m-top">
+          <div>
+            <h3>Fleet overview</h3>
+            <p>London office · Warehouse A · Restaurant</p>
+          </div>
+          <span class="m-btn">+ Add unit</span>
+        </div>
+        <div class="m-kpis">
+          <div class="m-kpi"><small>Online</small><b>5</b></div>
+          <div class="m-kpi"><small>On mission</small><b>4</b></div>
+          <div class="m-kpi"><small>Charging</small><b>0</b></div>
+          <div class="m-kpi"><small>Alerts</small><b>1</b></div>
+        </div>
+        <div class="m-grid">
+          <div class="m-card">
+            {
+              rows.map((row) => (
+                <div class="m-row">
+                  <div>
+                    <b>{row.name}</b>
+                    <span class="sub">{row.where}</span>
+                  </div>
+                  <div>
+                    <span class:list={["m-pill", row.kind]}>{row.pill}</span>
+                  </div>
+                  <div class="m-pct">
+                    {row.meta}
+                    {row.width && (
+                      <div class="m-bar">
+                        <i style={`width:${row.width}`} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <div class="m-card m-map">
+            <small>Live site map</small>
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2">
+                <rect x="8" y="8" width="184" height="134" rx="4"></rect>
+                <path d="M8 70h90M98 8v134M98 90h94M150 90v52"></path>
+              </g>
+              <path d="M24 40H80V110H130V60H176" fill="none" stroke="#CCFE06" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"></path>
+              <circle cx="130" cy="60" r="7" fill="#CCFE06"></circle>
+              <circle cx="130" cy="60" r="12" fill="#CCFE06" fill-opacity=".25"></circle>
+              <circle cx="46" cy="40" r="5" fill="currentColor"></circle>
+              <rect x="164" y="104" width="10" height="10" rx="2" fill="currentColor"></rect>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="ph-in">
+        <div class="ph-h">
+          <Image src={logo} alt="" width={22} height={22} densities={[2]} />
+          OnSite
+        </div>
+        <div class="ph-tabs" role="tablist" aria-label="OnSite">
+          <button
+            type="button"
+            role="tab"
+            id="onsite-tab-clock"
+            aria-controls="onsite-panel-clock"
+            aria-selected="true"
+          >
+            Clock-in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="onsite-tab-visitors"
+            aria-controls="onsite-panel-visitors"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Visitors
+          </button>
+        </div>
+        <div id="onsite-panel-clock" class="ph-panel" role="tabpanel" aria-labelledby="onsite-tab-clock">
+          <div>
+            <p class="greet">Good morning</p>
+            <h3>Ready for your shift?</h3>
+          </div>
+          <div class="ph-clock">Clock<br />in</div>
+          <span class="ph-ver">● Site verified · Warehouse A</span>
+          <div class="ph-list">
+            <div><span>Today</span><b>08:02 in</b></div>
+            <div><span>This week</span><b>31h 40m</b></div>
+            <div><span>Next shift</span><b>Mon 07:00</b></div>
+          </div>
+        </div>
+        <div id="onsite-panel-visitors" class="ph-panel" role="tabpanel" aria-labelledby="onsite-tab-visitors" hidden>
+          <div class="ph-status">
+            <span>11:00</span>
+            <span class="ph-with">With OnSite</span>
+          </div>
+          <div class="ph-vip-head">
+            <h3>VIP arrivals</h3>
+            <p>HQ Reception</p>
+          </div>
+          <article class="ph-vip">
+            <span class="ph-avatar" aria-hidden="true">M</span>
+            <div>
+              <b>Ms Maren · Chair</b>
+              <span>VIP · Meeting: CEO · 11:00</span>
+            </div>
+            <span class="ph-badge">VIP</span>
+          </article>
+          <article class="ph-alert">
+            <b>Alert sent to CEO, EA, reception</b>
+            <span>Lift held · Room 1 ready · Coffee ordered</span>
+          </article>
+          <article class="ph-host">
+            <div>
+              <b>CEO</b>
+              <span>Coming down now</span>
+            </div>
+            <span class="ph-sent-pill">Sent</span>
+          </article>
+          <div class="ph-nav" aria-hidden="true">
+            <span class="on"><i></i>Live</span>
+            <span><i></i>Roster</span>
+            <span><i></i>Sites</span>
+            <span><i></i>Staff app</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sr-only">
+    Illustrative mock-up of the BOTTERFLY portal fleet overview. Not a live customer system. The OnSite phone shows clock-in, and a VIP arrival for Ms Maren at HQ Reception: one click alerts the host, and the host reply reads “Coming down now”, marked sent.
+  </p>
+</div>
+
+<script>
+  const phone = document.querySelector(".phone");
+  const tabs = phone?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+
+  if (phone && tabs?.length) {
+    const select = (tab: HTMLButtonElement) => {
+      tabs.forEach((item) => {
+        const on = item === tab;
+        item.setAttribute("aria-selected", String(on));
+        item.tabIndex = on ? 0 : -1;
+        const panelId = item.getAttribute("aria-controls");
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) panel.hidden = !on;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        const list = [...tabs];
+        const index = list.indexOf(tab);
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const next = list[(index + direction + list.length) % list.length];
+        select(next);
+        next.focus();
+      });
+    });
+  }
+</script>

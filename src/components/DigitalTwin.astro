@@ -1,0 +1,55 @@
+---
+import twin from "../assets/twin.svg?raw";
+
+const events = [
+  { text: "Patrol P-01 · waypoint 4", time: "14:02", warn: false },
+  { text: "Delivery S-02 · lift call", time: "14:01", warn: false },
+  { text: "Motion · Loading bay", time: "13:58", warn: true },
+  { text: "Door D-07 · access granted", time: "13:55", warn: false },
+  { text: "S-03 · docked, charging", time: "13:49", warn: false },
+];
+---
+
+<div class="twin brk">
+  <div class="tbar">
+    <span><b>●</b> Live · digital twin</span>
+    <span class="hide-sm">Site: London · 3 zones</span>
+    <span class="hide-sm">UTC+0 · 14:02:37</span>
+  </div>
+  <div class="tgrid">
+    <div class="hud hud-stats">
+      <div>
+        <p class="lbl">Robots online</p>
+        <div class="big">5<small> / 6</small></div>
+        <div class="bar" aria-hidden="true"><span style="width:83%"></span></div>
+      </div>
+      <div>
+        <p class="lbl">Active missions</p>
+        <div class="big">3</div>
+      </div>
+      <div>
+        <p class="lbl">Cameras</p>
+        <div class="big">12<small> live</small></div>
+      </div>
+    </div>
+    <div class="tsvg" set:html={twin} />
+    <div class="hud hud-events">
+      <p class="lbl">Event stream</p>
+      <div class="ev-window" aria-hidden="true">
+        <div class="ev-track">
+          {
+            [...events, ...events].map((event, index) => (
+              <div class:list={["ev-item", { warn: event.warn, "is-clone": index >= events.length }]}>
+                {event.text}
+                <small>{event.time}</small>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <ul class="sr-only">
+        {events.map((event) => <li>{event.text}, {event.time}</li>)}
+      </ul>
+    </div>
+  </div>
+</div>

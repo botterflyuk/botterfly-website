@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config";
+---
+
+<Base
+  title="Page not found | BOTTERFLY"
+  description="This page is not on the BOTTERFLY website."
+  noindex={true}
+>
+  <div class="page">
+    <div class="wrap">
+      <span class="tag">// 404 · signal lost</span>
+      <h1>This page is not on the map.</h1>
+      <p class="lede">The address may be wrong, or the page has moved.</p>
+      <div class="page-actions">
+        <a class="btn" href="/">Back to the command centre</a>
+        <a class="btn o" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </div>
+</Base>

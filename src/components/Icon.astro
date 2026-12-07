@@ -1,0 +1,13 @@
+---
+import { icons, type IconName } from "./icons";
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 26 } = Astro.props;
+const markup = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+---
+
+<Fragment set:html={markup} />
