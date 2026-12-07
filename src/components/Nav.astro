@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
+import Wordmark from "./Wordmark.astro";
 import { nav } from "../config";
 
 const onHome = Astro.url.pathname === "/";
@@ -9,9 +10,9 @@ const hrefFor = (hash: string) => (onHome ? hash : `/${hash}`);
 
 <header class="site-header">
     <div class="wrap topbar">
-    <a class="logo" href="/">
+    <a class="logo" href="/" aria-label="BOTTERFLY">
       <Image src={logo} alt="" width={36} height={36} densities={[1, 2, 3]} loading="eager" />
-      <span>BOTTERFLY</span>
+      <Wordmark />
     </a>
     <nav id="site-menu" class="links" aria-label="Primary">
       <p class="status in-menu"><span class="live-dot" aria-hidden="true"></span> All systems online</p>

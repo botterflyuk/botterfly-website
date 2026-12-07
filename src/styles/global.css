@@ -284,6 +284,14 @@ select {
   height: 36px;
 }
 
+.logo .wordmark {
+  display: inline-block;
+  height: 15px;
+  width: auto;
+  flex: none;
+  vertical-align: middle;
+}
+
 .logo span {
   display: inline;
   background: none;
@@ -1795,6 +1803,12 @@ section[id],
   line-height: 1.55;
 }
 
+.site-footer a.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .site-footer a {
   display: inline-block;
   text-decoration: none;
@@ -2134,6 +2148,10 @@ section[id],
   .logo img {
     width: 30px;
     height: 30px;
+  }
+
+  .logo .wordmark {
+    height: 13px;
   }
 }
 

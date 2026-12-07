@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
+import Wordmark from "./Wordmark.astro";
 import { addressLines, site } from "../config";
 
 const privacyCurrent = Astro.url.pathname.replace(/\/$/, "") === "/privacy";
@@ -9,9 +10,9 @@ const privacyCurrent = Astro.url.pathname.replace(/\/$/, "") === "/privacy";
 <footer class="site-footer">
   <div class="wrap foot">
     <div class="brand">
-      <a class="logo" href="/">
+      <a class="logo" href="/" aria-label="BOTTERFLY">
         <Image src={logo} alt="" width={36} height={36} densities={[1, 2]} loading="eager" />
-        <span>BOTTERFLY</span>
+        <Wordmark />
       </a>
       <p>{site.tagline}</p>
     </div>
