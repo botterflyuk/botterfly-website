@@ -27,7 +27,7 @@ export const site = {
   copyrightYear: 2026,
   tagline: "Integrating Humans, Assets and Robotics.",
   description:
-    "BOTTERFLY designs, deploys and monitors service robots, patrol robots and AI video analytics for UK offices, warehouses and hospitality sites — all from a single live view.",
+    "BOTTERFLY designs, deploys and monitors service robots, patrol robots, cleaning robots and AI video analytics for UK offices, warehouses and hospitality sites — all from a single live view.",
   address: {
     street: "71-75 Shelton Street",
     district: "Covent Garden",

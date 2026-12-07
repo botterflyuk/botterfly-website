@@ -3,11 +3,12 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import DigitalTwin from "../components/DigitalTwin.astro";
-import PlatformMock from "../components/PlatformMock.astro";
+import PortalMock from "../components/PortalMock.astro";
 import Contact from "../components/Contact.astro";
 import { site } from "../config";
-import dogbot from "../assets/dogbot.jpg";
-import servebot from "../assets/servebot.jpg";
+import patrolfly from "../assets/patrolfly.jpg";
+import servefly from "../assets/servefly.jpg";
+import cleanfly from "../assets/cleanfly.jpg";
 import type { IconName } from "../components/icons";
 
 const solutions: {
@@ -23,15 +24,15 @@ const solutions: {
     code: "SYS-01",
     icon: "serve",
     title: "Service & delivery robots",
-    body: "Servebot moves food, parcels, documents and supplies around offices, restaurants and hotels.",
+    body: "ServeFly moves food, parcels, documents and supplies around offices, restaurants and hotels.",
     state: "Ready",
     kind: "Wheeled",
   },
   {
     code: "SYS-02",
     icon: "dog",
-    title: "Patrol robot dogs",
-    body: "Dogbot walks scheduled patrols day or night with live video and instant alerts.",
+    title: "Patrol robots",
+    body: "PatrolFly walks scheduled patrols day or night with live video and instant alerts.",
     state: "Ready",
     kind: "Quadruped",
   },
@@ -54,8 +55,8 @@ const solutions: {
   {
     code: "SYS-05",
     icon: "plat",
-    title: "Robotics & asset platform",
-    body: "One portal for every robot, camera and asset, plus our OnSite time and attendance app.",
+    title: "Robotics & asset portal",
+    body: "One portal for every robot, camera and asset, plus OnSite clock-in and 1-click visitor alerts.",
     state: "Live",
     kind: "Software",
     highlight: true,
@@ -82,37 +83,37 @@ const industries: {
     id: "SITE-01",
     icon: "office",
     title: "Offices",
-    body: "Deliveries, lobby support, out-of-hours patrols and smarter facilities.",
-    chips: ["Servebot", "Dogbot", "Video"],
+    body: "Deliveries, floor cleaning, out-of-hours patrols and smarter facilities.",
+    chips: ["ServeFly", "PatrolFly", "CleanFly"],
     on: true,
   },
   {
     id: "SITE-02",
     icon: "wh",
     title: "Warehouses & logistics",
-    body: "Smart-warehouse automation, perimeter patrols and live visibility.",
-    chips: ["Dogbot", "Warehouse", "Platform"],
+    body: "Smart-warehouse automation, floor cleaning, perimeter patrols and live visibility.",
+    chips: ["PatrolFly", "CleanFly", "Portal"],
   },
   {
     id: "SITE-03",
     icon: "hosp",
     title: "Hospitality",
     body: "Table-to-kitchen delivery and consistent guest service.",
-    chips: ["Servebot", "Video"],
+    chips: ["ServeFly", "Video"],
   },
   {
     id: "SITE-04",
     icon: "retail",
     title: "Retail",
     body: "Video analytics for loss prevention and footfall insight.",
-    chips: ["Video", "Platform"],
+    chips: ["Video", "Portal"],
   },
   {
     id: "SITE-05",
     icon: "shield",
     title: "Facilities & security",
     body: "Patrol robots and monitoring that extend your guarding teams.",
-    chips: ["Dogbot", "Monitoring", "Platform"],
+    chips: ["PatrolFly", "Monitoring", "Portal"],
   },
 ];
 
@@ -142,7 +143,7 @@ const phases: { icon: IconName; phase: string; title: string; body: string; outp
     icon: "monitor",
     phase: "Phase 04",
     title: "Monitor",
-    body: "Fleet, video and alerts run from one platform with ongoing support.",
+    body: "Fleet, video and alerts run from one portal with ongoing support.",
     output: "Live dashboard & support",
   },
 ];
@@ -156,14 +157,14 @@ const phases: { icon: IconName; phase: string; title: string; body: string; outp
       <p class="lede">{site.description}</p>
       <div class="hbtns">
         <a class="btn" href="#contact">Book a site assessment <Icon name="arrow" size={16} /></a>
-        <a class="btn o" href="#software">See the platform</a>
+        <a class="btn o" href="#software">See the portal</a>
       </div>
       <DigitalTwin />
       <p class="mini">
-        <a href="#robots">Service robots</a>
-        <a href="#robots">Patrol robots</a>
+        <a href="#robots">ServeFly</a>
+        <a href="#robots">PatrolFly</a>
+        <a href="#robots">CleanFly</a>
         <a href="#solutions">AI video analytics</a>
-        <a href="#solutions">Smart warehouses</a>
       </p>
     </div>
   </header>
@@ -173,7 +174,7 @@ const phases: { icon: IconName; phase: string; title: string; body: string; outp
       <div class="head">
         <span class="tag">// 01 Solutions</span>
         <h2>Modular systems, one accountable integrator.</h2>
-        <p>Start with one module or deploy the full stack. Everything connects to the same platform.</p>
+        <p>Start with one module or deploy the full stack. Everything connects to the same portal.</p>
       </div>
       <div class="mods">
         {
@@ -207,17 +208,17 @@ const phases: { icon: IconName; phase: string; title: string; body: string; outp
           <div class="im">
             <div class="xh" aria-hidden="true"></div>
             <Image
-              src={dogbot}
-              alt="Dogbot, a white quadruped patrol robot with a sensor head, standing on a lime-lit black floor."
+              src={patrolfly}
+              alt="PatrolFly, a white quadruped patrol robot with a sensor head, standing on a lime-lit black floor."
               widths={[480, 768, 1200]}
-              sizes="(min-width: 900px) 46vw, 100vw"
+              sizes="(min-width: 1100px) 30vw, 100vw"
               loading="lazy"
             />
             <span class="ch a">Unit type · patrol</span>
             <span class="ch b">Live video</span>
           </div>
           <div class="bd">
-            <h3>Dogbot</h3>
+            <h3>PatrolFly</h3>
             <p>A quadruped patrol robot for corridors, car parks, plant rooms and stairs.</p>
             <dl class="spec">
               <div><dt>Mission</dt><dd>Scheduled &amp; ad-hoc patrols</dd></div>
@@ -230,22 +231,45 @@ const phases: { icon: IconName; phase: string; title: string; body: string; outp
           <div class="im">
             <div class="xh" aria-hidden="true"></div>
             <Image
-              src={servebot}
-              alt="Servebot, a tall white delivery robot with two shelves, a dark screen and wheels, standing on a lime-lit black floor."
+              src={servefly}
+              alt="ServeFly, a tall white delivery robot with two shelves, a dark screen and wheels, standing on a lime-lit black floor."
               widths={[480, 768, 1200]}
-              sizes="(min-width: 900px) 46vw, 100vw"
+              sizes="(min-width: 1100px) 30vw, 100vw"
               loading="lazy"
             />
             <span class="ch a">Unit type · service</span>
             <span class="ch b">Lift &amp; door link</span>
           </div>
           <div class="bd">
-            <h3>Servebot</h3>
+            <h3>ServeFly</h3>
             <p>A friendly delivery robot for food, parcels and supplies across multiple floors.</p>
             <dl class="spec">
               <div><dt>Mission</dt><dd>Delivery &amp; runner routes</dd></div>
               <div><dt>Access</dt><dd>Lift &amp; door integration</dd></div>
               <div><dt>Options</dt><dd>Trays &amp; locker modules</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="unit brk">
+          <div class="im">
+            <div class="xh" aria-hidden="true"></div>
+            <Image
+              src={cleanfly}
+              alt="CleanFly, a white autonomous floor-cleaning robot with a sensor mast, standing on a lime-lit black floor."
+              widths={[480, 768, 1200]}
+              sizes="(min-width: 1100px) 30vw, 100vw"
+              loading="lazy"
+            />
+            <span class="ch a">Unit type · clean</span>
+            <span class="ch b">Overnight runs</span>
+          </div>
+          <div class="bd">
+            <h3>CleanFly</h3>
+            <p>An autonomous floor-cleaning robot for warehouses and offices, including overnight runs.</p>
+            <dl class="spec">
+              <div><dt>Mission</dt><dd>Scheduled floor cleaning</dd></div>
+              <div><dt>Coverage</dt><dd>Warehouses &amp; offices</dd></div>
+              <div><dt>Reporting</dt><dd>Same portal as the fleet</dd></div>
             </dl>
           </div>
         </article>
@@ -313,14 +337,15 @@ const phases: { icon: IconName; phase: string; title: string; body: string; outp
     <div class="wrap">
       <div class="head center-head">
         <span class="tag">// 05 Software</span>
-        <h2>The BOTTERFLY Platform and OnSite app.</h2>
+        <h2>The BOTTERFLY Portal and OnSite app.</h2>
         <p>Robots, cameras, doors and people in a single view. Manage by exception, not by walking the site.</p>
+        <p class="onsite-lead">Visitor arrives. 1 click alerts the host. 1 click says I'm coming down.</p>
       </div>
-      <PlatformMock />
+      <PortalMock />
       <div class="feat">
         <div><b>Fleet &amp; missions</b> Live status, patrol routes, recall and docking across every robot.</div>
         <div><b>Correlated alerts</b> Robot, camera and door events brought together as one incident.</div>
-        <div><b>OnSite app</b> Time, attendance and verified clock-ins for your site teams.</div>
+        <div><b>OnSite · 1-click</b> Visitor arrives. 1 click alerts the host. 1 click says I'm coming down. Clock-in stays on the same app.</div>
       </div>
     </div>
   </section>
@@ -351,9 +376,9 @@ const phases: { icon: IconName; phase: string; title: string; body: string; outp
           <div class="bar" aria-hidden="true"><span style="width:65%"></span></div>
         </article>
         <article class="te brk">
-          <small>Markets</small>
-          <b>UK+HK</b>
-          <span>the UK arm of Green Butterfly, a Hong Kong security solutions company</span>
+          <small>Base</small>
+          <b>UK</b>
+          <span>BOTTERFLY Ltd, working from London</span>
           <div class="bar" aria-hidden="true"><span style="width:50%"></span></div>
         </article>
       </div>
