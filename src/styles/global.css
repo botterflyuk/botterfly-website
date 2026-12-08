@@ -10,7 +10,11 @@
 
 /* Brand palette only: lime, black, ink, white, paper, olive, mid. */
 :root {
-  --lime: #ccfe06;
+  --lime: #9eff2e;
+  --lime-hi: #e0f898;
+  --aqua: #00f0c0;
+  --aura: linear-gradient(105deg, #e0f898 0%, #b6fa3a 40%, #9eff2e 62%, var(--aqua) 100%);
+  --lime-rgb: 158, 255, 46;
   --black: #000000;
   --ink: #0d0f0f;
   --white: #ffffff;
@@ -53,8 +57,8 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   background-image:
-    linear-gradient(rgba(204, 254, 6, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(204, 254, 6, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(var(--lime-rgb), 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--lime-rgb), 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -240,7 +244,7 @@ select {
 
 .btn:hover {
   background: var(--black);
-  color: var(--lime);
+  color: var(--lime-hi);
   border-color: var(--lime);
 }
 
@@ -316,7 +320,10 @@ select {
   padding: 8px 0;
 }
 
-.links a:hover,
+.links a:hover {
+  color: var(--lime-hi);
+}
+
 .links a[aria-current="page"] {
   color: var(--lime);
 }
@@ -406,6 +413,7 @@ section[id],
 
 /* Hero */
 .hero {
+  isolation: isolate;
   padding: clamp(44px, 6vw, 84px) 0 clamp(28px, 4vw, 48px);
   text-align: center;
 }
@@ -418,6 +426,11 @@ section[id],
 
 .hero h1 span {
   color: var(--lime);
+  background: var(--aura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.08em;
 }
 
 .hero .lede {
@@ -434,9 +447,30 @@ section[id],
   flex-wrap: wrap;
 }
 
+.hero > .wrap {
+  position: relative;
+}
+
+.hero > .wrap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: min(1400px, 120vw);
+  height: 900px;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(224, 248, 152, 0.13) 0%, rgba(var(--lime-rgb), 0.11) 32%, rgba(0, 240, 192, 0.06) 58%, transparent 78%);
+}
+
 .twin {
   margin-top: clamp(36px, 5vw, 64px);
   text-align: left;
+  box-shadow:
+    0 0 0 1px rgba(var(--lime-rgb), 0.18),
+    0 30px 120px -10px rgba(var(--lime-rgb), 0.22),
+    0 0 220px 20px rgba(0, 240, 192, 0.07);
 }
 
 .tbar {
@@ -578,7 +612,7 @@ section[id],
 }
 
 .mini a:hover {
-  color: var(--lime);
+  color: var(--lime-hi);
 }
 
 /* Sections */
@@ -986,7 +1020,7 @@ section[id],
   right: 8%;
   top: 0;
   bottom: -20px;
-  background: radial-gradient(closest-side, rgba(204, 254, 6, 0.15), transparent);
+  background: radial-gradient(closest-side, rgba(var(--lime-rgb), 0.15), transparent);
   pointer-events: none;
 }
 
@@ -1009,7 +1043,7 @@ section[id],
   z-index: 1;
   width: 100%;
   box-shadow:
-    0 0 0 1px rgba(204, 254, 6, 0.25),
+    0 0 0 1px rgba(var(--lime-rgb), 0.25),
     0 40px 90px rgba(0, 0, 0, 0.6);
 }
 
@@ -1337,7 +1371,7 @@ section[id],
   justify-content: center;
   text-align: center;
   margin: 8px auto;
-  box-shadow: 0 0 0 10px rgba(204, 254, 6, 0.22);
+  box-shadow: 0 0 0 10px rgba(var(--lime-rgb), 0.22);
 }
 
 .ph-ver {
@@ -1611,8 +1645,9 @@ section[id],
   align-items: center;
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    var(--aura);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
 }
 
 .cb h2 {
@@ -1725,7 +1760,7 @@ section[id],
 
 .field select {
   appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CCFE06' stroke-width='1.7'><path d='M6 9l6 6 6-6'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239EFF2E' stroke-width='1.7'><path d='M6 9l6 6 6-6'/></svg>");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 16px;
@@ -1816,7 +1851,7 @@ section[id],
 }
 
 .site-footer a:hover {
-  color: var(--lime);
+  color: var(--lime-hi);
 }
 
 .fb {
