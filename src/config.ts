@@ -1,11 +1,10 @@
 /**
- * Site facts. Company number and the Formspree endpoint are the two
- * values the owner is expected to fill in. Everything else on the site
- * reads from this file.
+ * Site facts. The Formspree endpoint is the value the owner is expected
+ * to fill in. Everything else on the site reads from this file.
  */
 
-/** Shown in the footer and the privacy policy. */
-export const companyNumber = "[to be added]";
+/** Shown in the footer and the privacy policy. Companies House number. */
+export const companyNumber = "16994298";
 
 /**
  * Paste a Formspree endpoint here, or leave this blank and set
