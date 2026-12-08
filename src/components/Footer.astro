@@ -36,7 +36,8 @@ const privacyCurrent = Astro.url.pathname.replace(/\/$/, "") === "/privacy";
       <h2>Company</h2>
       <p>
         {site.legalName}<br />
-        Company no. {site.companyNumber}
+        Company no. {site.companyNumber}<br />
+        Registered in England and Wales
       </p>
       <a href="/privacy" aria-current={privacyCurrent ? "page" : undefined}>Privacy policy</a>
     </div>

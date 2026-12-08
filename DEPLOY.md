@@ -90,7 +90,7 @@ Changing the endpoint needs a new build. It is not read in the browser at runtim
 
 ## Company number
 
-`companyNumber` in `src/config.ts` is the only place the company number is stored. It is currently `[to be added]`. The footer and the privacy page both read it from there. Replace that placeholder and push to `main`.
+`companyNumber` in `src/config.ts` is the only place the company number is stored. It is `16994298` (BOTTERFLY Ltd, registered in England and Wales). The footer and the privacy page both read it from there.
 
 ## Privacy policy
 
